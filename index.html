@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baseball Card Designer - Create Custom Cards Free</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a2e6d;
+            --secondary: #c41e3a;
+            --accent: #ffd700;
+            --light: #f5f7fa;
+            --dark: #333;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .design-panel {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-panel {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-template {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 2.5/3.5;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .card-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .player-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .player-image-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f8f9fa;
+            border: 2px dashed #ddd;
+        }
+
+        .player-image {
+            max-width: 100%;
+            max-height: 200px;
+            display: none;
+        }
+
+        .default-player-icon {
+            font-size: 100px;
+            color: #aaa;
+        }
+
+        .card-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            padding: 8px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .card-footer {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .panel-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 46, 109, 0.1);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active {
+            border-color: var(--dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #08305c;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #a0182e;
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: #f0f5ff;
+        }
+
+        .image-upload {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary);
+            background-color: #f9fbff;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .actions-panel {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-baseball-ball"></i> Baseball Card Designer</h1>
+            <p class="subtitle">Create your own custom baseball card for free - no signup required!</p>
+        </header>
+
+        <div class="app-container">
+            <div class="design-panel">
+                <h2 class="panel-title">Design Your Card</h2>
+                
+                <div class="form-group">
+                    <label for="playerName">Player Name</label>
+                    <input type="text" id="playerName" placeholder="Enter player name" value="MICHAEL JORDAN">
+                </div>
+
+                <div class="form-group">
+                    <label for="playerPosition">Position</label>
+                    <input type="text" id="playerPosition" placeholder="e.g., Shortstop, Pitcher" value="OUTFIELDER">
+                </div>
+
+                <div class="form-group">
+                    <label for="playerTeam">Team</label>
+                    <input type="text" id="playerTeam" placeholder="Enter team name" value="CHICAGO WHITE SOX">
+                </div>
+
+                <div class="form-group">
+                    <label>Card Background Color</label>
+                    <div class="color-picker">
+                        <div class="color-option active" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                        <div class="color-option" style="background-color: #0a2e6d;" data-color="#0a2e6d"></div>
+                        <div class="color-option" style="background-color: #c41e3a;" data-color="#c41e3a"></div>
+                        <div class="color-option" style="background-color: #1e5631;" data-color="#1e5631"></div>
+                        <div class="color-option" style="background-color: #f8f0e4;" data-color="#f8f0e4"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Player Image</label>
+                    <div class="image-upload" id="imageUpload">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p>Click to upload player photo</p>
+                        <p><small>JPG or PNG, max 5MB</small></p>
+                        <input type="file" id="fileInput" accept="image/*" class="hidden">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Player Statistics</label>
+                    <div class="stats-grid">
+                        <div>
+                            <label for="battingAvg">Batting Average</label>
+                            <input type="text" id="battingAvg" value=".327">
+                        </div>
+                        <div>
+                            <label for="homeRuns">Home Runs</label>
+                            <input type="text" id="homeRuns" value="42">
+                        </div>
+                        <div>
+                            <label for="rbis">RBIs</label>
+                            <input type="text" id="rbis" value="115">
+                        </div>
+                        <div>
+                            <label for="stolenBases">Stolen Bases</label>
+                            <input type="text" id="stolenBases" value="30">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cardDescription">Player Bio</label>
+                    <textarea id="cardDescription" rows="3">All-Star outfielder with exceptional hitting ability and speed. MVP candidate for the 2023 season. Known for clutch performances in postseason games.</textarea>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="previewBtn">
+                        <i class="fas fa-eye"></i> Update Preview
+                    </button>
+                    <button class="btn btn-outline" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <h2 class="panel-title">Card Preview</h2>
+                <div class="card-template">
+                    <div class="card-background" id="cardBackground"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="player-name" id="previewPlayerName">MICHAEL JORDAN</div>
+                            <div class="team-logo" id="previewTeamLogo">
+                                <i class="fas fa-baseball-ball"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="player-position" id="previewPlayerPosition">OUTFIELDER</div>
+                        
+                        <div class="player-image-container">
+                            <div class="default-player-icon" id="defaultIcon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <img id="previewPlayerImage" class="player-image" src="" alt="Player">
+                        </div>
+                        
+                        <div class="card-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">BATTING AVG</div>
+                                <div class="stat-value" id="previewBattingAvg">.327</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">HOME RUNS</div>
+                                <div class="stat-value" id="previewHomeRuns">42</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">RBIs</div>
+                                <div class="stat-value" id="previewRbis">115</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">STOLEN BASES</div>
+                                <div class="stat-value" id="previewStolenBases">30</div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="team-name" id="previewTeamName">CHICAGO WHITE SOX</div>
+                            <div class="card-year">2023</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-panel">
+                    <button class="btn btn-secondary" id="downloadBtn">
+                        <i class="fas fa-download"></i> Download Card
+                    </button>
+                    <button class="btn btn-primary" id="shareBtn">
+                        <i class="fas fa-share-alt"></i> Share Design
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification" id="notification">
+            Your baseball card has been downloaded successfully!
+        </div>
+
+        <footer>
+            <p>Baseball Card Designer &copy; 2023 | Create custom baseball cards for free | No registration required</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">This is a demo application. All player information is fictional.</p>
+        </footer>
+    </div>
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const playerNameInput = document.getElementById('playerName');
+            const playerPositionInput = document.getElementById('playerPosition');
+            const playerTeamInput = document.getElementById('playerTeam');
+            const battingAvgInput = document.getElementById('battingAvg');
+            const homeRunsInput = document.getElementById('homeRuns');
+            const rbisInput = document.getElementById('rbis');
+            const stolenBasesInput = document.getElementById('stolenBases');
+            const cardDescriptionInput = document.getElementById('cardDescription');
+            const fileInput = document.getElementById('fileInput');
+            const imageUpload = document.getElementById('imageUpload');
+            const previewBtn = document.getElementById('previewBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const notification = document.getElementById('notification');
+            
+            // Preview Elements
+            const previewPlayerName = document.getElementById('previewPlayerName');
+            const previewPlayerPosition = document.getElementById('previewPlayerPosition');
+            const previewTeamName = document.getElementById('previewTeamName');
+            const previewTeamLogo = document.getElementById('previewTeamLogo');
+            const previewBattingAvg = document.getElementById('previewBattingAvg');
+            const previewHomeRuns = document.getElementById('previewHomeRuns');
+            const previewRbis = document.getElementById('previewRbis');
+            const previewStolenBases = document.getElementById('previewStolenBases');
+            const cardBackground = document.getElementById('cardBackground');
+            const previewPlayerImage = document.getElementById('previewPlayerImage');
+            const defaultIcon = document.getElementById('defaultIcon');
+            
+            // Color picker functionality
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const color = this.getAttribute('data-color');
+                    cardBackground.style.backgroundColor = color;
+                    
+                    // If dark background, change text color for better contrast
+                    if (color === '#0a2e6d' || color === '#1e5631' || color === '#c41e3a') {
+                        previewPlayerName.style.color = 'white';
+                        previewPlayerPosition.style.color = '#ffd700';
+                        previewTeamName.style.color = '#ddd';
+                    } else {
+                        previewPlayerName.style.color = '#0a2e6d';
+                        previewPlayerPosition.style.color = '#333';
+                        previewTeamName.style.color = '#555';
+                    }
+                });
+            });
+            
+            // Update preview function
+            function updatePreview() {
+                previewPlayerName.textContent = playerNameInput.value.toUpperCase();
+                previewPlayerPosition.textContent = playerPositionInput.value.toUpperCase();
+                previewTeamName.textContent = playerTeamInput.value.toUpperCase();
+                previewBattingAvg.textContent = battingAvgInput.value;
+                previewHomeRuns.textContent = homeRunsInput.value;
+                previewRbis.textContent = rbisInput.value;
+                previewStolenBases.textContent = stolenBasesInput.value;
+                
+                // Update team logo with first letter of team
+                if (playerTeamInput.value.trim() !== '') {
+                    previewTeamLogo.innerHTML = `<strong>${playerTeamInput.value.charAt(0).toUpperCase()}</strong>`;
+                }
+                
+                showNotification('Preview updated successfully!');
+            }
+            
+            // Image upload functionality
+            imageUpload.addEventListener('click', () => fileInput.click());
+            
+            fileInput.addEventListener('change', function(e) {
+                if (fileInput.files && fileInput.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        previewPlayerImage.src = e.target.result;
+                        previewPlayerImage.style.display = 'block';
+                        defaultIcon.style.display = 'none';
+                    };
+                    
+                    reader.readAsDataURL(fileInput.files[0]);
+                    showNotification('Player image uploaded successfully!');
+                }
+            });
+            
+            // Download card as image
+            downloadBtn.addEventListener('click', function() {
+                const cardElement = document.querySelector('.card-template');
+                
+                html2canvas(cardElement, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: null
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `baseball-card-${playerNameInput.value.replace(/\s+/g, '-').toLowerCase()}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    
+                    showNotification('Baseball card downloaded successfully!');
+                });
+            });
+            
+            // Share design
+            shareBtn.addEventListener('click', function() {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'My Custom Baseball Card',
+                        text: `Check out the baseball card I created for ${playerNameInput.value}`,
+                        url: window.location.href,
+                    })
+                    .then(() => showNotification('Thanks for sharing!'))
+                    .catch(error => console.log('Error sharing:', error));
+                } else {
+                    // Fallback for browsers that don't support Web Share API
+                    const cardData = {
+                        playerName: playerNameInput.value,
+                        position: playerPositionInput.value,
+                        team: playerTeamInput.value,
+                        stats: {
+                            avg: battingAvgInput.value,
+                            hr: homeRunsInput.value,
+                            rbi: rbisInput.value,
+                            sb: stolenBasesInput.value
+                        }
+                    };
+                    
+                    const shareText = `I created a custom baseball card for ${cardData.playerName} (${cardData.position}) of the ${cardData.team} using the free Baseball Card Designer!`;
+                    
+                    // Copy to clipboard
+                    navigator.clipboard.writeText(shareText)
+                        .then(() => showNotification('Card details copied to clipboard! Share it anywhere.'))
+                        .catch(err => {
+                            console.error('Failed to copy: ', err);
+                            alert(shareText);
+                        });
+                }
+            });
+            
+            // Reset form
+            resetBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset the card design? All changes will be lost.')) {
+                    playerNameInput.value = 'MICHAEL JORDAN';
+                    playerPositionInput.value = 'OUTFIELDER';
+                    playerTeamInput.value = 'CHICAGO WHITE SOX';
+                    battingAvgInput.value = '.327';
+                    homeRunsInput.value = '42';
+                    rbisInput.value = '115';
+                    stolenBasesInput.value = '30';
+                    cardDescriptionInput.value = 'All-Star outfielder with exceptional hitting ability and speed. MVP candidate for the 2023 season. Known for clutch performances in postseason games.';
+                    
+                    // Reset color
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    colorOptions[0].classList.add('active');
+                    cardBackground.style.backgroundColor = '#ffffff';
+                    
+                    // Reset image
+                    previewPlayerImage.src = '';
+                    previewPlayerImage.style.display = 'none';
+                    defaultIcon.style.display = 'block';
+                    
+                    // Reset preview
+                    updatePreview();
+                    
+                    showNotification('Card design reset to defaults!');
+                }
+            });
+            
+            // Update preview when button clicked or inputs change
+            previewBtn.addEventListener('click', updatePreview);
+            
+            // Auto-update preview on input change (with debounce)
+            let debounceTimer;
+            const inputs = [
+                playerNameInput, playerPositionInput, playerTeamInput,
+                battingAvgInput, homeRunsInput, rbisInput, stolenBasesInput
+            ];
+            
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(updatePreview, 500);
+                });
+            });
+            
+            // Notification function
+            function showNotification(message) {
+                notification.textContent = message;
+                notification.style.display = 'block';
+                
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            }
+            
+            // Initialize with default values
+            updatePreview();
+        });
+    </script>
+</body>
+</html>
